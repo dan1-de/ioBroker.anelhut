@@ -5,7 +5,7 @@ const rxjs_1 = require("rxjs");
 const HutData_1 = require("./HutData");
 const dgram = require("dgram");
 class AnelHutCommunication {
-    constructor(hostIpAdress, udpRecievePort, udpSendPort, user, password, logger, userPasswordXOR) {
+    constructor(hostIpAdress, udpRecievePort, udpSendPort, user, password, logger, userPasswordXOR, onListening) {
         this.HutStatusObservable = new rxjs_1.Subject();
         this.socket = dgram.createSocket("udp4");
         this.hostIpAdress = hostIpAdress;
@@ -30,6 +30,7 @@ class AnelHutCommunication {
             this.socket.setBroadcast(true);
             this.socket.setMulticastTTL(128);
             this.socket.send(data, udpSendPort, broadcastAddress);
+            onListening === null || onListening === void 0 ? void 0 : onListening(this.udpRecievePort);
         });
         this.socket.on("message", (message, remote) => {
             this.logger.debug("New Message from: " + remote.address + ":" + remote.port + " - " + message);

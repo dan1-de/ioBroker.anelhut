@@ -67,6 +67,10 @@ Please use the latest firmeware (4.2). You can download it from https://de.anel.
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+
+-   (@GermanBluefox) The used UDP receive ports are reported to js-controller 8, which warns when a port is used twice
+
 ### 1.0.15
 
 -   (dan1-de) Bugfix for new jscontroller 5

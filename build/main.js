@@ -27,6 +27,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 // you need to create an adapter
 const utils = __importStar(require("@iobroker/adapter-core"));
 const AnelHutCommunication_1 = require("./AnelHutCommunication");
+const usedResources_1 = require("./usedResources");
 // Load your modules here, e.g.:
 // import * as fs from "fs";
 class Anelhut extends utils.Adapter {
@@ -182,7 +183,7 @@ class Anelhut extends utils.Adapter {
         this.log.info("Init device " + device.DeviceName);
         this.log.debug("UserPasswordXOR: " + device.UserPasswordXOR);
         // add link to communication
-        device.HutCommunication = new AnelHutCommunication_1.AnelHutCommunication(device.DeviceIP, Number(device.UDPRecievePort), Number(device.UDPSendPort), device.Username, device.Password, this.log, device.UserPasswordXOR);
+        device.HutCommunication = new AnelHutCommunication_1.AnelHutCommunication(device.DeviceIP, Number(device.UDPRecievePort), Number(device.UDPSendPort), device.Username, device.Password, this.log, device.UserPasswordXOR, (port) => void usedResources_1.registerUsedResource(this, "udpPort", { port }));
         device.HutCommunication.SubscribeStatusUpdates().subscribe((hutData) => {
             this.log.debug("New hut status update: " + JSON.stringify(hutData));
             device.LastUpdateTimestamp = new Date().toLocaleString();
