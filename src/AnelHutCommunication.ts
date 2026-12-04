@@ -21,6 +21,7 @@ export class AnelHutCommunication {
 		password: string,
 		logger: ioBroker.Logger,
 		userPasswordXOR: boolean,
+		onListening?: (port: number) => void,
 	) {
 		this.socket = dgram.createSocket("udp4");
 		this.hostIpAdress = hostIpAdress;
@@ -47,6 +48,7 @@ export class AnelHutCommunication {
 			this.socket.setBroadcast(true);
 			this.socket.setMulticastTTL(128);
 			this.socket.send(data, udpSendPort, broadcastAddress);
+			onListening?.(this.udpRecievePort);
 		});
 
 		this.socket.on("message", (message, remote) => {

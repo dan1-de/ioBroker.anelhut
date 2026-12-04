@@ -205,6 +205,7 @@
         "readme": "https://github.com/dan1-de/ioBroker.anelhut/blob/master/README.md",
         "loglevel": "info",
         "mode": "daemon",
+        "declareUsedResources": true,
         "type": "iot-systems",
         "compact": true,
         "connectionType": "local",

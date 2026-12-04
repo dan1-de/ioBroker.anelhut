@@ -9,6 +9,7 @@ import * as utils from "@iobroker/adapter-core";
 import { AnelHutCommunication } from "./AnelHutCommunication";
 import { HutData } from "./HutData";
 import { AnelHut } from "./lib/adapter-config";
+import { registerUsedResource } from "./usedResources";
 
 // Load your modules here, e.g.:
 // import * as fs from "fs";
@@ -188,6 +189,7 @@ class Anelhut extends utils.Adapter {
 			device.Password,
 			this.log,
 			device.UserPasswordXOR,
+			(port) => void registerUsedResource(this, "udpPort", { port }),
 		);
 
 		device.HutCommunication.SubscribeStatusUpdates().subscribe((hutData: HutData) => {
